@@ -27,6 +27,6 @@ int main(){
 
 // 1. Global variables never contain "garbage."
 // 2. The g++ compiler intentionally resets uninitialized local variables in certain situations (Case 4) !!!
-// 3. In Case 4, the g++ compiler exhibits a specific implementation behavior — it intentionally resets such variables to zero in certain situations, though the compiler is not required to preserve any particular value. !!!
+// 3. In Case 4, the g++ compiler exhibits a specific implementation behavior - it intentionally resets such variables to zero in certain situations, though the compiler is not required to preserve any particular value. !!!
 // 4. The C++ standard permits the compiler to produce any result when UB occurs, including 0, garbage, or program crashes .
 // 5. Attempting to demonstrate "garbage" values reliably is difficult because the compiler is not required to preserve them.

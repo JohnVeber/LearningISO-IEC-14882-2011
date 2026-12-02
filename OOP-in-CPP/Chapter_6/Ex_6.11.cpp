@@ -88,7 +88,7 @@ void Fraction::lowterms() { // Method for reducing a fraction to its lowest term
         cout << "Invalid denominator!" << endl;
         exit(1); // See TODO №2.
     }
-    else if (tnum == 0) { // In case numerator is zero — exit the method and set the fields to 0/1.
+    else if (tnum == 0) { // In case numerator is zero - exit the method and set the fields to 0/1.
         num = 0;
         den = 1;
         return;

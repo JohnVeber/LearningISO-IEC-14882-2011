@@ -60,4 +60,5 @@ bin/
 *.ilk
 
 # Временный файл для тестов и экспериментов:
-Experiment.cpp
+Experiment*
+Illustration.cpp

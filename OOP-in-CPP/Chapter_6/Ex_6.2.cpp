@@ -64,16 +64,16 @@ int main() {
 // Possible approaches (Debian Linux), from most to least preferable:
 //  1. ncurses (<curses.h>): include this header file because it declares all the functions needed for unbuffered per-character input.
 //  These functions are called in the following order:
-//         initscr() — initializes the ncurses library and switches the terminal into screen mode. Mandatory first call.
+//         initscr() - initializes the ncurses library and switches the terminal into screen mode. Mandatory first call.
 //                     Usually clears the screen.
-//         cbreak()  — disables terminal-level input buffering, which is exactly what this task requires: each character
+//         cbreak()  - disables terminal-level input buffering, which is exactly what this task requires: each character
 //                     becomes available to the program immediately, without waiting for Enter.
 //                     Equivalent to raw mode in termios, but implemented as a single call.
-//         noecho()  — disables automatic echoing of pressed keys to the screen.
+//         noecho()  - disables automatic echoing of pressed keys to the screen.
 //                     If this function is not called, every key press is displayed on the screen, which is not required in this program.
-//         getch()   — reads a single character from the keyboard immediately.
+//         getch()   - reads a single character from the keyboard immediately.
 //                     This is the function used in place of 'cin >> button'.
-//         endwin()  — shuts down ncurses and restores the terminal to its original state. Mandatory last call; otherwise,
+//         endwin()  - shuts down ncurses and restores the terminal to its original state. Mandatory last call; otherwise,
 //                     after the program exits, the terminal settings aren't restored (no echo, some key combinations stop working).
 //     Requires the 'libncurses-dev' package and the '-lncurses' linker flag.
 //  2. termios (<termios.h>, <unistd.h>): switch the terminal to raw mode, read one character, restore the original settings.

@@ -128,7 +128,7 @@ void Fraction::lowterms() { // Reduces the fraction to its simplest form.
         cout << "Invalid denominator!" << endl;
         exit(1); // See TODO №2.
     }
-    else if (tnum == 0) { // In case numerator is zero — exit the method and set the fields to 0/1.
+    else if (tnum == 0) { // In case numerator is zero - exit the method and set the fields to 0/1.
         num = 0;
         den = 1;
         return;
@@ -190,8 +190,8 @@ int main() {
 
     // Print the separator line.
     // The total length is:
-    //   (width + 2)              — left header column, including space and a '|' before the table cells;
-    //   (width + 2) * (den - 1)  — remaining (den - 1) columns.
+    //   (width + 2)              - left header column, including space and a '|' before the table cells;
+    //   (width + 2) * (den - 1)  - remaining (den - 1) columns.
     int separatorLength = width + 2 + (width + 2) * (den - 1);
     for (int i = 0; i < separatorLength; i++) {
         cout << Fraction::DASH;
