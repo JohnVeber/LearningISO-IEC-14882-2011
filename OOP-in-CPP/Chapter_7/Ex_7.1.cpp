@@ -1,13 +1,11 @@
 #include <iostream>
 #include <cwchar>  // For wcslen() - the wide-character equivalent of strlen().
 #include <clocale> // For setlocale() - without it wcout/wcin cannot correctly convert wide characters to terminal encoding (UTF-8 for Debian).
-
 using namespace std;
 
 void reversit(wchar_t []); // Function prototype: reverses the string in place.
 
-int main()
-{
+int main(){
     // Lafore's book targets MSVC/Windows, where Cyrillic in the console often uses code page 1251.
     // I compile with g++ on Linux, where the terminal expects UTF-8.
     // Calling setlocale(LC_ALL, "") tells the library: "take the locale from the system environment" (LANG/LC_ALL).
@@ -35,8 +33,7 @@ int main()
     return 0;
 }
 
-void reversit(wchar_t str[]) // Reverses the string in place.
-{
+void reversit(wchar_t str[]){ // Reverses the string in place.
     // The book uses strlen() from <cstring>.
     // We work with wchar_t, so we use wcslen() from <cwchar>: it returns the number of wide characters (not bytes) before the terminating L'\0'.
     // The result is stored in size_t - the standard unsigned type for sizes and indices, which is exactly what wcslen() returns.
@@ -45,10 +42,12 @@ void reversit(wchar_t str[]) // Reverses the string in place.
     // Swap characters from the ends towards the middle.
     // Stopping at len/2 is important: otherwise we would reverse the string twice and return it to its original state.
     // For an odd length, the middle character stays in place.
-    for (size_t i = 0; i < len / 2; i++)
-    {
+    for (size_t i = 0; i < len / 2; i++){
         wchar_t temp = str[i];     // Save the left character.
         str[i] = str[len - 1 - i]; // Copy the right one to the left.
         str[len - 1 - i] = temp;   // Put the saved left one on the right.
     }
 }
+
+// TODO:
+// 1. Зачем wcout в выводе обычных фраз ? Из-за локали?
