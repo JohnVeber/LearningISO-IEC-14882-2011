@@ -9,7 +9,7 @@ private:
     string name; // Name cannot contain internal spaces.
     long number;
 public:
-    Employee() : name(""), number(0) {}
+    Employee() : name(""), number(0) {} // Default constructor: initializes name with an empty string and number with 0.
 
     void getdata() {
     while (true) { // Repeat until a non-empty name is read.
