@@ -42,7 +42,7 @@ int main() {
     const int MAX_AMOUNT = 100;
     Distance dist[MAX_AMOUNT];
     int n = 0;
-    char answer;
+    char answer = 'y';
 
     do {
         if (n >= MAX_AMOUNT) {
